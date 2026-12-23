@@ -1,0 +1,1384 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Фізика 7 клас: Явище інерції</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-alt: #edf2f9;
+      --text: #1b2430;
+      --muted: #5a6a7e;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-light: #e8f0fe;
+      --accent: #0ea5e9;
+      --success: #16a34a;
+      --success-bg: #dcfce7;
+      --danger: #dc2626;
+      --danger-bg: #fee2e2;
+      --warning: #d97706;
+      --warning-bg: #fef3c7;
+      --border: #d8e2ef;
+      --radius: 16px;
+      --radius-sm: 12px;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 60px;
+    }
+
+    /* Блокування виділення тексту в блоках завдань (академічна доброчесність) */
+    .no-select {
+      user-select: none;
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+    }
+
+    /* Шапка */
+    header.topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .topbar-inner {
+      max-width: 920px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .topbar-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--primary);
+    }
+
+    .score-badge {
+      background: var(--primary-light);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 6px 14px;
+      border-radius: 999px;
+      white-space: nowrap;
+      border: 1px solid #bfdbfe;
+    }
+
+    .progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .progress-bar {
+      flex: 1;
+      height: 8px;
+      background: var(--surface-alt);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      border-radius: 999px;
+      transition: width 0.4s ease;
+    }
+
+    /* Основний контейнер */
+    main {
+      max-width: 920px;
+      margin: 24px auto 0;
+      padding: 0 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #1d4ed8 0%, #0284c7 100%);
+      color: #ffffff;
+      padding: 28px 24px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .hero .tag {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: clamp(1.4rem, 4vw, 2rem);
+      line-height: 1.25;
+    }
+
+    .hero p {
+      margin: 0;
+      opacity: 0.94;
+      font-size: 0.98rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .card h2 {
+      margin: 0;
+      font-size: 1.25rem;
+      color: var(--text);
+    }
+
+    .points-pill {
+      background: var(--surface-alt);
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    .points-pill.earned {
+      background: var(--success-bg);
+      color: var(--success);
+      border-color: #86efac;
+    }
+
+    .rule-box {
+      background: var(--primary-light);
+      border-left: 4px solid var(--primary);
+      padding: 14px 16px;
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      margin: 14px 0;
+    }
+
+    .galileo-box {
+      background: #f8fafc;
+      border: 1px dashed #94a3b8;
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      margin-top: 14px;
+      font-size: 0.95rem;
+    }
+
+    /* Картки прикладів */
+    .examples-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    .example-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .example-icon {
+      font-size: 1.8rem;
+      margin-bottom: 4px;
+    }
+
+    .example-card h3 {
+      margin: 0 0 6px;
+      font-size: 1.05rem;
+    }
+
+    .example-card p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    /* Відеоблок */
+    .video-box {
+      margin-top: 18px;
+      background: #f0f9ff;
+      border: 1px solid #bae6fd;
+      border-radius: var(--radius-sm);
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    /* Кнопки */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 18px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.1s ease, background 0.2s ease, border-color 0.2s ease;
+      text-decoration: none;
+      min-height: 44px;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-alt);
+    }
+
+    .btn-warning {
+      background: var(--warning-bg);
+      color: #92400e;
+      border-color: #fcd34d;
+    }
+
+    .btn-sm {
+      padding: 8px 14px;
+      font-size: 0.88rem;
+      min-height: 38px;
+    }
+
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    /* Віртуальний дослід */
+    .lab-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .surface-btn {
+      flex: 1 1 120px;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      border: 2px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      min-height: 44px;
+    }
+
+    .surface-btn.active {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+
+    .lab-stage {
+      position: relative;
+      width: 100%;
+      height: 170px;
+      background: linear-gradient(180deg, #e0f2fe 0%, #f8fafc 75%);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+    }
+
+    /* Похила площина */
+    .ramp {
+      position: absolute;
+      left: 0;
+      bottom: 36px;
+      width: 130px;
+      height: 80px;
+      background: #64748b;
+      clip-path: polygon(0 0, 0 100%, 100% 100%);
+    }
+
+    /* Горизонтальна поверхня */
+    .track {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 12px 0 140px;
+      font-size: 0.78rem;
+      color: rgba(15, 23, 42, 0.75);
+      font-weight: 600;
+      transition: background 0.3s ease;
+    }
+
+    .track.sand {
+      background: repeating-linear-gradient(45deg, #e6c78a, #e6c78a 8px, #d9b56e 8px, #d9b56e 16px);
+    }
+
+    .track.cloth {
+      background: repeating-linear-gradient(90deg, #cbd5e1, #cbd5e1 6px, #b6c4d6 6px, #b6c4d6 12px);
+    }
+
+    .track.ice {
+      background: linear-gradient(180deg, #bae6fd 0%, #7dd3fc 100%);
+    }
+
+    .cart {
+      position: absolute;
+      left: 16px;
+      bottom: 102px;
+      width: 44px;
+      height: 28px;
+      transform: rotate(31deg);
+      transform-origin: center;
+      z-index: 5;
+      pointer-events: none;
+    }
+
+    .cart-body {
+      width: 44px;
+      height: 20px;
+      background: #ef4444;
+      border-radius: 6px 6px 3px 3px;
+      border: 2px solid #991b1b;
+    }
+
+    .wheel {
+      position: absolute;
+      bottom: -2px;
+      width: 12px;
+      height: 12px;
+      background: #1e293b;
+      border: 2px solid #94a3b8;
+      border-radius: 50%;
+    }
+
+    .wheel.left { left: 4px; }
+    .wheel.right { right: 4px; }
+
+    .lab-readout {
+      margin-top: 12px;
+      padding: 12px 14px;
+      background: var(--surface-alt);
+      border-radius: var(--radius-sm);
+      font-size: 0.92rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Завдання */
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .option-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      border: 2px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .option-item:hover {
+      border-color: #93c5fd;
+      background: #f8fbff;
+    }
+
+    .option-item input[type="radio"] {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .option-item.correct {
+      border-color: var(--success);
+      background: var(--success-bg);
+    }
+
+    .option-item.wrong {
+      border-color: var(--danger);
+      background: var(--danger-bg);
+    }
+
+    /* Сортування (tap-to-place) */
+    .sort-item {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .sort-buttons {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .sort-btn {
+      flex: 1 1 120px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      min-height: 40px;
+    }
+
+    .sort-btn.selected-useful {
+      border-color: var(--success);
+      background: var(--success-bg);
+      color: #166534;
+    }
+
+    .sort-btn.selected-harmful {
+      border-color: var(--danger);
+      background: var(--danger-bg);
+      color: #991b1b;
+    }
+
+    /* Відповідність / select */
+    .match-row {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 12px 14px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+
+    .match-row select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid #94a3b8;
+      background: #fff;
+      font-size: 0.95rem;
+      min-height: 44px;
+      color: var(--text);
+    }
+
+    /* Якісні задачі */
+    .sub-question {
+      padding: 12px 14px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      margin-top: 12px;
+    }
+
+    .sub-question p {
+      margin: 0 0 8px;
+      font-weight: 600;
+    }
+
+    /* Зворотний зв'язок */
+    .feedback {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.93rem;
+      display: none;
+    }
+
+    .feedback.show {
+      display: block;
+    }
+
+    .feedback.success {
+      background: var(--success-bg);
+      color: #14532d;
+      border: 1px solid #86efac;
+    }
+
+    .feedback.error {
+      background: var(--danger-bg);
+      color: #7f1d1d;
+      border: 1px solid #fca5a5;
+    }
+
+    .feedback.info {
+      background: var(--warning-bg);
+      color: #78350f;
+      border: 1px solid #fcd34d;
+    }
+
+    /* Фінальний блок */
+    .result-card {
+      text-align: center;
+      padding: 32px 24px;
+    }
+
+    .result-score {
+      font-size: 3rem;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.1;
+      margin: 10px 0;
+    }
+
+    .result-level {
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      background: var(--primary-light);
+      color: var(--primary);
+      margin-bottom: 12px;
+    }
+
+    /* Модальне вікно */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1000;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--surface);
+      width: 100%;
+      max-width: 480px;
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.25);
+      animation: popIn 0.2s ease;
+    }
+
+    @keyframes popIn {
+      from { transform: scale(0.94); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .modal h3 {
+      margin: 0 0 10px;
+      font-size: 1.2rem;
+    }
+
+    .modal p {
+      margin: 0 0 18px;
+      color: var(--muted);
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-top: 24px;
+      padding: 0 16px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Верхня панель з прогресом та балами -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-row">
+        <div class="brand">⚛️ Фізика • 7 клас (НУШ)</div>
+        <div class="score-badge">Бали: <span id="totalScore">0</span> / 12</div>
+      </div>
+      <div class="progress-wrap">
+        <span>Прогрес: <strong id="progressText">0/5</strong> завдань</span>
+        <div class="progress-bar">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Заголовок уроку -->
+    <section class="hero">
+      <span class="tag">Онлайн-урок • Програма В. Г. Бар’яхтара, С. О. Довгого</span>
+      <h1>Явище інерції. Досліди зі спостереження явища інерції. Рух за інерцією</h1>
+      <p>Дізнайся, чому автобус «штовхає» пасажирів, проведи віртуальний експеримент та виконай 5 інтерактивних завдань, щоб заробити до 12 балів.</p>
+    </section>
+
+    <!-- Теоретичний блок -->
+    <section class="card">
+      <div class="card-header">
+        <h2>1. Що таке інерція?</h2>
+      </div>
+      <p>У повсякденному житті ми часто бачимо: якщо перестати крутити педалі велосипеда, він не зупиняється миттєво, а ще деякий час котиться вперед. Це відбувається завдяки <strong>інерції</strong>.</p>
+
+      <div class="rule-box">
+        <strong>Інерція</strong> — це явище збереження швидкості руху тіла за відсутності дії на нього інших тіл (або якщо дії інших тіл скомпенсовані).<br>
+        <strong>Рух за інерцією</strong> — це рух тіла зі сталою швидкістю за умови, що на нього не діють інші тіла або їхні дії скомпенсовані.
+      </div>
+
+      <div class="galileo-box">
+        <strong>Історична довідка (Галілео Галілей):</strong> Італійський вчений першим довів, що для підтримання постійної швидкості тіла <em>не потрібна</em> постійна сила. Тіла зупиняються на Землі не самі по собі, а через <strong>силу тертя</strong> та опір повітря. Чим менше тертя, тим довше тіло рухається за інерцією!
+      </div>
+
+      <div class="examples-grid">
+        <div class="example-card">
+          <div>
+            <div class="example-icon">🚌</div>
+            <h3>Транспорт</h3>
+            <p>Пасажир нахиляється вперед під час різкого гальмування.</p>
+          </div>
+          <button class="btn btn-secondary btn-sm" onclick="openModal('Інерція в транспорті', 'Коли автобус різко гальмує, ноги пасажира зупиняються разом із підлогою автобуса, а верхня частина тіла за інерцією продовжує рухатися вперед. Саме тому в автомобілях обов’язково потрібно пристібатися пасками безпеки!')">Детальніше</button>
+        </div>
+
+        <div class="example-card">
+          <div>
+            <div class="example-icon">⚽</div>
+            <h3>Спорт</h3>
+            <p>Бігун не може миттєво зупинитися на лінії фінішу.</p>
+          </div>
+          <button class="btn btn-secondary btn-sm" onclick="openModal('Інерція у спорті', 'Спортсмени активно використовують інерцію: під час стрибків у довжину вони роблять розбіг, а після фінішу в бігу ще кілька метрів біжать за інерцією, поступово гальмуючи, щоб не впасти.')">Детальніше</button>
+        </div>
+
+        <div class="example-card">
+          <div>
+            <div class="example-icon">🧹</div>
+            <h3>Побут</h3>
+            <p>Вибивання пилу з килима або насаджування молотка.</p>
+          </div>
+          <button class="btn btn-secondary btn-sm" onclick="openModal('Інерція в побуті', 'Коли ми вдаряємо по килиму, він різко відходить убік, а пилинки за інерцією залишаються на місці й відокремлюються від тканини. Так само при постукуванні ручкою молотка об верстак масивний бойок за інерцією міцно насаджується на ручку.')">Детальніше</button>
+        </div>
+      </div>
+
+      <div class="video-box">
+        <div>
+          <strong>🎥 Навчальне відео з дослідами</strong><br>
+          <span style="color: var(--muted); font-size: 0.9rem;">Переглянь реальні шкільні експерименти зі спостереження інерції (7 клас).</span>
+        </div>
+        <a class="btn btn-primary btn-sm" href="https://www.youtube.com/results?search_query=фізика+7+клас+явище+інерції+досліди" target="_blank" rel="noopener noreferrer">Відкрити на YouTube ↗</a>
+      </div>
+    </section>
+
+    <!-- Віртуальний дослід -->
+    <section class="card">
+      <div class="card-header">
+        <h2>2. Віртуальний дослід «Візок на похилій площині»</h2>
+      </div>
+      <p style="margin-top:0; color:var(--muted);">Обери поверхню, на яку з’їжджатиме візок, і натисни <strong>«Запустити візок»</strong>. Порівняй, як сила тертя впливає на дальність руху за інерцією.</p>
+
+      <div class="lab-controls">
+        <button class="surface-btn active" data-surface="sand" onclick="selectSurface('sand', this)">🏖️ Пісок (велике тертя)</button>
+        <button class="surface-btn" data-surface="cloth" onclick="selectSurface('cloth', this)">🧵 Тканина (середнє тертя)</button>
+        <button class="surface-btn" data-surface="ice" onclick="selectSurface('ice', this)">🧊 Скло / лід (мале тертя)</button>
+      </div>
+
+      <div class="lab-stage" id="labStage">
+        <div class="ramp"></div>
+        <div class="cart" id="cart">
+          <div class="cart-body"></div>
+          <div class="wheel left"></div>
+          <div class="wheel right"></div>
+        </div>
+        <div class="track sand" id="track">
+          <span>0 м</span>
+          <span>1 м</span>
+          <span>2 м</span>
+          <span>3 м</span>
+        </div>
+      </div>
+
+      <div class="actions-row">
+        <button class="btn btn-primary" id="launchBtn" onclick="launchCart()">▶ Запустити візок</button>
+        <button class="btn btn-secondary" onclick="resetCart()">↺ Скинути</button>
+      </div>
+
+      <div class="lab-readout">
+        <span>Поверхня: <strong id="surfaceName">Пісок</strong></span>
+        <span>Пройдений шлях: <strong id="distanceOut">—</strong></span>
+        <span>Висновок: <strong id="labConclusion">Натисни «Запустити візок»</strong></span>
+      </div>
+    </section>
+
+    <!-- Завдання 1 -->
+    <section class="card no-select" id="task1">
+      <div class="card-header">
+        <h2>Завдання 1. Вибери правильну відповідь</h2>
+        <span class="points-pill" id="badge1">0 / 2 б.</span>
+      </div>
+      <p><strong>За якої умови тіло може рухатися за інерцією?</strong></p>
+
+      <div class="options-list" id="q1Options">
+        <label class="option-item">
+          <input type="radio" name="q1" value="a">
+          <span>Коли на тіло постійно діє велика сила, що штовхає його вперед.</span>
+        </label>
+        <label class="option-item">
+          <input type="radio" name="q1" value="b">
+          <span>Коли на тіло не діють інші тіла або їхні дії скомпенсовані.</span>
+        </label>
+        <label class="option-item">
+          <input type="radio" name="q1" value="c">
+          <span>Тільки тоді, коли тіло перебуває у стані спокою на Землі.</span>
+        </label>
+        <label class="option-item">
+          <input type="radio" name="q1" value="d">
+          <span>Коли сила тертя набагато більша за силу тяжіння.</span>
+        </label>
+      </div>
+
+      <div class="actions-row">
+        <button class="btn btn-primary" onclick="checkTask1()">Перевірити</button>
+        <button class="btn btn-warning" onclick="openModal('Підказка до завдання 1', 'Згадай дослід Галілея: тіло зберігає свою швидкість незмінною лише тоді, коли йому нічого не заважає (дії інших тіл відсутні або взаємно врівноважені).')">💡 Підказка</button>
+      </div>
+      <div class="feedback" id="fb1"></div>
+    </section>
+
+    <!-- Завдання 2 -->
+    <section class="card no-select" id="task2">
+      <div class="card-header">
+        <h2>Завдання 2. Де інерція корисна, а де шкідлива?</h2>
+        <span class="points-pill" id="badge2">0 / 3 б.</span>
+      </div>
+      <p style="margin-top:0; color:var(--muted);">Для кожної ситуації натисни відповідну кнопку: <strong>Корисна</strong> або <strong>Шкідлива</strong>.</p>
+
+      <div class="options-list" id="sortList">
+        <div class="sort-item" data-id="s1" data-answer="useful">
+          <span>1. Стрибун у довжину робить розбіг перед відштовхуванням.</span>
+          <div class="sort-buttons">
+            <button class="sort-btn" onclick="pickSort('s1','useful',this)">✅ Корисна</button>
+            <button class="sort-btn" onclick="pickSort('s1','harmful',this)">⚠️ Шкідлива</button>
+          </div>
+        </div>
+        <div class="sort-item" data-id="s2" data-answer="harmful">
+          <span>2. Автомобіль не може миттєво зупинитися на слизькій дорозі.</span>
+          <div class="sort-buttons">
+            <button class="sort-btn" onclick="pickSort('s2','useful',this)">✅ Корисна</button>
+            <button class="sort-btn" onclick="pickSort('s2','harmful',this)">⚠️ Шкідлива</button>
+          </div>
+        </div>
+        <div class="sort-item" data-id="s3" data-answer="useful">
+          <span>3. Насаджування молотка на держак постукуванням об тверду поверхню.</span>
+          <div class="sort-buttons">
+            <button class="sort-btn" onclick="pickSort('s3','useful',this)">✅ Корисна</button>
+            <button class="sort-btn" onclick="pickSort('s3','harmful',this)">⚠️ Шкідлива</button>
+          </div>
+        </div>
+        <div class="sort-item" data-id="s4" data-answer="harmful">
+          <span>4. Пасажир може впасти, якщо тролейбус різко рушив із місця.</span>
+          <div class="sort-buttons">
+            <button class="sort-btn" onclick="pickSort('s4','useful',this)">✅ Корисна</button>
+            <button class="sort-btn" onclick="pickSort('s4','harmful',this)">⚠️ Шкідлива</button>
+          </div>
+        </div>
+        <div class="sort-item" data-id="s5" data-answer="useful">
+          <span>5. Рух космічного апарата у відкритому космосі з вимкненими двигунами.</span>
+          <div class="sort-buttons">
+            <button class="sort-btn" onclick="pickSort('s5','useful',this)">✅ Корисна</button>
+            <button class="sort-btn" onclick="pickSort('s5','harmful',this)">⚠️ Шкідлива</button>
+          </div>
+        </div>
+        <div class="sort-item" data-id="s6" data-answer="harmful">
+          <span>6. Велосипедист перелітає через кермо при раптовому наїзді на бордюр.</span>
+          <div class="sort-buttons">
+            <button class="sort-btn" onclick="pickSort('s6','useful',this)">✅ Корисна</button>
+            <button class="sort-btn" onclick="pickSort('s6','harmful',this)">⚠️ Шкідлива</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="actions-row">
+        <button class="btn btn-primary" onclick="checkTask2()">Перевірити</button>
+        <button class="btn btn-warning" onclick="openModal('Підказка до завдання 2', 'Запитай себе: чи допомагає інерція людині виконати дію (спорт, інструменти, економія пального), чи навпаки — створює небезпеку травм або аварій?')">💡 Підказка</button>
+      </div>
+      <div class="feedback" id="fb2"></div>
+    </section>
+
+    <!-- Завдання 3 -->
+    <section class="card no-select" id="task3">
+      <div class="card-header">
+        <h2>Завдання 3. Якісні задачі про автобус</h2>
+        <span class="points-pill" id="badge3">0 / 3 б.</span>
+      </div>
+
+      <div class="sub-question">
+        <p>А) Автобус різко загальмував. Куди нахиляться пасажири?</p>
+        <div class="options-list">
+          <label class="option-item"><input type="radio" name="q3a" value="forward"><span>Уперед (у напрямку руху)</span></label>
+          <label class="option-item"><input type="radio" name="q3a" value="back"><span>Назад</span></label>
+          <label class="option-item"><input type="radio" name="q3a" value="side"><span>Убік</span></label>
+        </div>
+      </div>
+
+      <div class="sub-question">
+        <p>Б) Автобус стояв на зупинці й різко рушив уперед. Куди відхиляться пасажири?</p>
+        <div class="options-list">
+          <label class="option-item"><input type="radio" name="q3b" value="forward"><span>Уперед</span></label>
+          <label class="option-item"><input type="radio" name="q3b" value="back"><span>Назад (проти напрямку руху)</span></label>
+          <label class="option-item"><input type="radio" name="q3b" value="none"><span>Залишаться вертикально</span></label>
+        </div>
+      </div>
+
+      <div class="sub-question">
+        <p>В) Автобус на великій швидкості повернув праворуч. Куди нахилилися пасажири?</p>
+        <div class="options-list">
+          <label class="option-item"><input type="radio" name="q3c" value="right"><span>Праворуч</span></label>
+          <label class="option-item"><input type="radio" name="q3c" value="left"><span>Ліворуч</span></label>
+        </div>
+      </div>
+
+      <div class="actions-row">
+        <button class="btn btn-primary" onclick="checkTask3()">Перевірити</button>
+        <button class="btn btn-warning" onclick="openModal('Підказка до завдання 3', 'Верхня частина тіла пасажира завжди намагається зберегти попередній стан: якщо тіло їхало — продовжує рухатися вперед; якщо стояло — прагне залишитися на місці; якщо їхало прямо — на повороті продовжує рух прямо (в зовнішній бік).')">💡 Підказка</button>
+      </div>
+      <div class="feedback" id="fb3"></div>
+    </section>
+
+    <!-- Завдання 4 -->
+    <section class="card no-select" id="task4">
+      <div class="card-header">
+        <h2>Завдання 4. Встанови відповідність</h2>
+        <span class="points-pill" id="badge4">0 / 2 б.</span>
+      </div>
+      <p style="margin-top:0; color:var(--muted);">Обери правильне пояснення для кожного поняття.</p>
+
+      <div class="options-list">
+        <div class="match-row">
+          <label for="m1"><strong>1. Інерція</strong></label>
+          <select id="m1">
+            <option value="">— Обери відповідь —</option>
+            <option value="inertia">Явище збереження швидкості руху тіла за відсутності дії інших тіл</option>
+            <option value="friction">Явище, яке уповільнює рух тіла при контакті з поверхнею</option>
+            <option value="mass">Фізична величина, яка характеризує інертність тіла</option>
+            <option value="galileo">Учений, який сформулював уявлення про інерцію</option>
+          </select>
+        </div>
+
+        <div class="match-row">
+          <label for="m2"><strong>2. Сила тертя</strong></label>
+          <select id="m2">
+            <option value="">— Обери відповідь —</option>
+            <option value="inertia">Явище збереження швидкості руху тіла за відсутності дії інших тіл</option>
+            <option value="friction">Явище, яке уповільнює рух тіла при контакті з поверхнею</option>
+            <option value="mass">Фізична величина, яка характеризує інертність тіла</option>
+            <option value="galileo">Учений, який сформулював уявлення про інерцію</option>
+          </select>
+        </div>
+
+        <div class="match-row">
+          <label for="m3"><strong>3. Маса</strong></label>
+          <select id="m3">
+            <option value="">— Обери відповідь —</option>
+            <option value="inertia">Явище збереження швидкості руху тіла за відсутності дії інших тіл</option>
+            <option value="friction">Явище, яке уповільнює рух тіла при контакті з поверхнею</option>
+            <option value="mass">Фізична величина, яка характеризує інертність тіла</option>
+            <option value="galileo">Учений, який сформулював уявлення про інерцію</option>
+          </select>
+        </div>
+
+        <div class="match-row">
+          <label for="m4"><strong>4. Галілео Галілей</strong></label>
+          <select id="m4">
+            <option value="">— Обери відповідь —</option>
+            <option value="inertia">Явище збереження швидкості руху тіла за відсутності дії інших тіл</option>
+            <option value="friction">Явище, яке уповільнює рух тіла при контакті з поверхнею</option>
+            <option value="mass">Фізична величина, яка характеризує інертність тіла</option>
+            <option value="galileo">Учений, який сформулював уявлення про інерцію</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="actions-row">
+        <button class="btn btn-primary" onclick="checkTask4()">Перевірити</button>
+        <button class="btn btn-warning" onclick="openModal('Підказка до завдання 4', 'Чим більша маса тіла, тим важче змінити його швидкість (тіло більш інертне). А тертя заважає нескінченному руху за інерцією.')">💡 Підказка</button>
+      </div>
+      <div class="feedback" id="fb4"></div>
+    </section>
+
+    <!-- Завдання 5 -->
+    <section class="card no-select" id="task5">
+      <div class="card-header">
+        <h2>Завдання 5. Міні-тест на закріплення</h2>
+        <span class="points-pill" id="badge5">0 / 2 б.</span>
+      </div>
+
+      <div class="sub-question">
+        <p>1. У якому випадку гальмівний шлях буде найбільшим (за однакової початкової швидкості)?</p>
+        <div class="options-list">
+          <label class="option-item"><input type="radio" name="q5a" value="a"><span>У порожньої вантажівки</span></label>
+          <label class="option-item"><input type="radio" name="q5a" value="b"><span>У повністю завантаженої вантажівки</span></label>
+          <label class="option-item"><input type="radio" name="q5a" value="c"><span>У велосипеда</span></label>
+        </div>
+      </div>
+
+      <div class="sub-question">
+        <p>2. Якби в досліді з візком вдалося повністю усунути тертя та опір повітря, то візок...</p>
+        <div class="options-list">
+          <label class="option-item"><input type="radio" name="q5b" value="a"><span>одразу б зупинився</span></label>
+          <label class="option-item"><input type="radio" name="q5b" value="b"><span>постійно б розганявся</span></label>
+          <label class="option-item"><input type="radio" name="q5b" value="c"><span>нескінченно рухався б із постійною швидкістю</span></label>
+        </div>
+      </div>
+
+      <div class="actions-row">
+        <button class="btn btn-primary" onclick="checkTask5()">Перевірити</button>
+        <button class="btn btn-warning" onclick="openModal('Підказка до завдання 5', 'Чим більша маса тіла, тим більша його інертність — тобто важче його зупинити. За повної відсутності тертя швидкість не змінюється.')">💡 Підказка</button>
+      </div>
+      <div class="feedback" id="fb5"></div>
+    </section>
+
+    <!-- Фінальний блок результатів -->
+    <section class="card result-card" id="resultSection">
+      <h2 style="margin-top:0;">Твій результат за урок</h2>
+      <div class="result-score"><span id="finalScore">0</span> / 12</div>
+      <div class="result-level" id="finalLevel">Виконай завдання вище</div>
+      <p id="finalComment" style="color: var(--muted); max-width: 520px; margin: 0 auto 20px;">
+        Натискай «Перевірити» у кожному завданні, щоб побачити свої бали та детальний розбір.
+      </p>
+      <button class="btn btn-primary" onclick="resetAll()">↺ Пройти урок ще раз</button>
+    </section>
+  </main>
+
+  <footer>
+    Інтерактивний урок фізики для 7 класу • Працює автономно в браузері (ПК та смартфони)
+  </footer>
+
+  <!-- Модальне вікно -->
+  <div class="modal-overlay" id="modalOverlay" onclick="closeModalOnBackdrop(event)">
+    <div class="modal">
+      <h3 id="modalTitle">Підказка</h3>
+      <p id="modalBody"></p>
+      <div style="text-align: right;">
+        <button class="btn btn-primary btn-sm" onclick="closeModal()">Зрозуміло</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Стан уроку
+    const state = {
+      scores: { t1: 0, t2: 0, t3: 0, t4: 0, t5: 0 },
+      completed: { t1: false, t2: false, t3: false, t4: false, t5: false },
+      sortAnswers: {},
+      surface: 'sand',
+      animating: false
+    };
+
+    const surfaceConfig = {
+      sand: {
+        name: 'Пісок',
+        distance: '0.6 м',
+        targetLeftPct: 30,
+        duration: 950,
+        conclusion: 'Велике тертя швидко зупиняє візок.'
+      },
+      cloth: {
+        name: 'Тканина',
+        distance: '1.7 м',
+        targetLeftPct: 58,
+        duration: 1450,
+        conclusion: 'Менше тертя — візок котиться далі за інерцією.'
+      },
+      ice: {
+        name: 'Скло / лід',
+        distance: '3.0 м',
+        targetLeftPct: 86,
+        duration: 2100,
+        conclusion: 'Дуже мале тертя дозволяє рухатися найдовше!'
+      }
+    };
+
+    // Оновлення лічильника балів та прогресу
+    function updateHeader() {
+      const total = Object.values(state.scores).reduce((a, b) => a + b, 0);
+      const done = Object.values(state.completed).filter(Boolean).length;
+
+      document.getElementById('totalScore').textContent = total;
+      document.getElementById('finalScore').textContent = total;
+      document.getElementById('progressText').textContent = `${done}/5`;
+      document.getElementById('progressFill').style.width = `${(done / 5) * 100}%`;
+
+      const levelEl = document.getElementById('finalLevel');
+      const commentEl = document.getElementById('finalComment');
+
+      if (done === 0) {
+        levelEl.textContent = 'Виконай завдання вище';
+        commentEl.textContent = 'Натискай «Перевірити» у кожному завданні, щоб побачити свої бали та детальний розбір.';
+      } else if (total >= 10) {
+        levelEl.textContent = '🌟 Високий рівень (10–12 балів)';
+        commentEl.textContent = 'Чудова робота! Ти відмінно розумієш явище інерції, роль тертя та вмієш пояснювати реальні ситуації.';
+      } else if (total >= 7) {
+        levelEl.textContent = '👍 Достатній рівень (7–9 балів)';
+        commentEl.textContent = 'Гарний результат! Переглянь підказки у завданнях із помилками — і зможеш вийти на 12 балів.';
+      } else if (total >= 4) {
+        levelEl.textContent = '📘 Середній рівень (4–6 балів)';
+        commentEl.textContent = 'Непоганий старт. Повтори теоретичний блок про умови руху за інерцією та спробуй пройти тест ще раз.';
+      } else {
+        levelEl.textContent = '💡 Початковий рівень (1–3 бали)';
+        commentEl.textContent = 'Не засмучуйся! Прочитай теорію, проведи віртуальний дослід і використай підказки під час повторного проходження.';
+      }
+    }
+
+    function setBadge(id, score, max) {
+      const el = document.getElementById(id);
+      el.textContent = `${score} / ${max} б.`;
+      if (score > 0) el.classList.add('earned');
+      else el.classList.remove('earned');
+    }
+
+    function showFeedback(id, type, message) {
+      const el = document.getElementById(id);
+      el.className = `feedback show ${type}`;
+      el.innerHTML = message;
+    }
+
+    // Модальні вікна
+    function openModal(title, body) {
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalBody').textContent = body;
+      document.getElementById('modalOverlay').classList.add('open');
+    }
+
+    function closeModal() {
+      document.getElementById('modalOverlay').classList.remove('open');
+    }
+
+    function closeModalOnBackdrop(e) {
+      if (e.target.id === 'modalOverlay') closeModal();
+    }
+
+    // Віртуальний дослід
+    function selectSurface(surface, btn) {
+      if (state.animating) return;
+      state.surface = surface;
+      document.querySelectorAll('.surface-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      const track = document.getElementById('track');
+      track.className = `track ${surface}`;
+      document.getElementById('surfaceName').textContent = surfaceConfig[surface].name;
+      resetCart();
+    }
+
+    function resetCart() {
+      state.animating = false;
+      const cart = document.getElementById('cart');
+      cart.style.transition = 'none';
+      cart.style.left = '16px';
+      cart.style.bottom = '102px';
+      cart.style.transform = 'rotate(31deg)';
+      document.getElementById('distanceOut').textContent = '—';
+      document.getElementById('labConclusion').textContent = 'Натисни «Запустити візок»';
+      document.getElementById('launchBtn').disabled = false;
+    }
+
+    function launchCart() {
+      if (state.animating) return;
+      state.animating = true;
+      document.getElementById('launchBtn').disabled = true;
+
+      const cfg = surfaceConfig[state.surface];
+      const cart = document.getElementById('cart');
+      const stageWidth = document.getElementById('labStage').clientWidth;
+      const endX = Math.max(180, (stageWidth * cfg.targetLeftPct) / 100 - 24);
+
+      // Фаза 1: з'їзд по похилій площині
+      cart.style.transition = 'left 0.55s ease-in, bottom 0.55s ease-in, transform 0.2s linear';
+      cart.style.left = '112px';
+      cart.style.bottom = '36px';
+      cart.style.transform = 'rotate(0deg)';
+
+      // Фаза 2: рух за інерцією горизонтальною поверхнею
+      setTimeout(() => {
+        cart.style.transition = `left ${cfg.duration}ms cubic-bezier(0.22, 1, 0.36, 1)`;
+        cart.style.left = `${endX}px`;
+      }, 540);
+
+      setTimeout(() => {
+        document.getElementById('distanceOut').textContent = cfg.distance;
+        document.getElementById('labConclusion').textContent = cfg.conclusion;
+        state.animating = false;
+        document.getElementById('launchBtn').disabled = false;
+      }, 540 + cfg.duration);
+    }
+
+    // Завдання 1 (2 бали)
+    function checkTask1() {
+      const selected = document.querySelector('input[name="q1"]:checked');
+      if (!selected) {
+        showFeedback('fb1', 'info', 'Спочатку обери один із варіантів відповіді.');
+        return;
+      }
+
+      document.querySelectorAll('#q1Options .option-item').forEach(l => l.classList.remove('correct', 'wrong'));
+      const parent = selected.closest('.option-item');
+
+      let score = 0;
+      if (selected.value === 'b') {
+        score = 2;
+        parent.classList.add('correct');
+        showFeedback('fb1', 'success', '✅ Правильно! Тіло рухається за інерцією тоді, коли дії інших тіл відсутні або скомпенсовані. (+2 бали)');
+      } else {
+        parent.classList.add('wrong');
+        showFeedback('fb1', 'error', '❌ Неправильно. За інерцією тіло рухається без поштовху вперед — за умови відсутності або компенсації дій інших тіл.');
+      }
+
+      state.scores.t1 = score;
+      state.completed.t1 = true;
+      setBadge('badge1', score, 2);
+      updateHeader();
+    }
+
+    // Завдання 2 (3 бали)
+    function pickSort(id, value, btn) {
+      state.sortAnswers[id] = value;
+      const row = btn.closest('.sort-item');
+      row.querySelectorAll('.sort-btn').forEach(b => b.classList.remove('selected-useful', 'selected-harmful'));
+      btn.classList.add(value === 'useful' ? 'selected-useful' : 'selected-harmful');
+    }
+
+    function checkTask2() {
+      const items = document.querySelectorAll('#sortList .sort-item');
+      if (Object.keys(state.sortAnswers).length < items.length) {
+        showFeedback('fb2', 'info', 'Будь ласка, розсортуй усі 6 прикладів.');
+        return;
+      }
+
+      let correctCount = 0;
+      items.forEach(item => {
+        const id = item.dataset.id;
+        const expected = item.dataset.answer;
+        if (state.sortAnswers[id] === expected) {
+          correctCount++;
+          item.style.borderColor = 'var(--success)';
+        } else {
+          item.style.borderColor = 'var(--danger)';
+        }
+      });
+
+      const score = Math.round((correctCount / 6) * 3);
+      state.scores.t2 = score;
+      state.completed.t2 = true;
+      setBadge('badge2', score, 3);
+
+      if (correctCount === 6) {
+        showFeedback('fb2', 'success', '✅ Ідеально! Усі 6 прикладів визначено правильно. (+3 бали)');
+      } else {
+        showFeedback('fb2', 'error', `Правильних відповідей: ${correctCount} із 6. Отримано ${score} б. Перевір рамки червоного кольору.`);
+      }
+      updateHeader();
+    }
+
+    // Завдання 3 (3 бали)
+    function checkTask3() {
+      const a = document.querySelector('input[name="q3a"]:checked');
+      const b = document.querySelector('input[name="q3b"]:checked');
+      const c = document.querySelector('input[name="q3c"]:checked');
+
+      if (!a || !b || !c) {
+        showFeedback('fb3', 'info', 'Дай відповідь на всі три підпитання (А, Б, В).');
+        return;
+      }
+
+      let score = 0;
+      if (a.value === 'forward') score++;
+      if (b.value === 'back') score++;
+      if (c.value === 'left') score++;
+
+      state.scores.t3 = score;
+      state.completed.t3 = true;
+      setBadge('badge3', score, 3);
+
+      if (score === 3) {
+        showFeedback('fb3', 'success', '✅ Чудово! Усі три ситуації з автобусом розв’язано правильно. (+3 бали)');
+      } else {
+        showFeedback('fb3', 'error', `Правильно: ${score} із 3. Пам’ятай: при гальмуванні тіло рухається вперед, при розгоні — відхиляється назад, при повороті праворуч — ліворуч.`);
+      }
+      updateHeader();
+    }
+
+    // Завдання 4 (2 бали)
+    function checkTask4() {
+      const m1 = document.getElementById('m1').value;
+      const m2 = document.getElementById('m2').value;
+      const m3 = document.getElementById('m3').value;
+      const m4 = document.getElementById('m4').value;
+
+      if (!m1 || !m2 || !m3 || !m4) {
+        showFeedback('fb4', 'info', 'Заповни всі 4 відповідності.');
+        return;
+      }
+
+      let correct = 0;
+      if (m1 === 'inertia') correct++;
+      if (m2 === 'friction') correct++;
+      if (m3 === 'mass') correct++;
+      if (m4 === 'galileo') correct++;
+
+      const score = Math.round((correct / 4) * 2);
+      state.scores.t4 = score;
+      state.completed.t4 = true;
+      setBadge('badge4', score, 2);
+
+      if (correct === 4) {
+        showFeedback('fb4', 'success', '✅ Відмінно! Усі поняття з’єднано правильно. (+2 бали)');
+      } else {
+        showFeedback('fb4', 'error', `Правильно: ${correct} із 4. Отримано ${score} б. Скористайся підказкою та перевір визначення.`);
+      }
+      updateHeader();
+    }
+
+    // Завдання 5 (2 бали)
+    function checkTask5() {
+      const a = document.querySelector('input[name="q5a"]:checked');
+      const b = document.querySelector('input[name="q5b"]:checked');
+
+      if (!a || !b) {
+        showFeedback('fb5', 'info', 'Обери відповіді на обидва запитання міні-тесту.');
+        return;
+      }
+
+      let score = 0;
+      if (a.value === 'b') score++;
+      if (b.value === 'c') score++;
+
+      state.scores.t5 = score;
+      state.completed.t5 = true;
+      setBadge('badge5', score, 2);
+
+      if (score === 2) {
+        showFeedback('fb5', 'success', '✅ Супер! Ти правильно пов’язав інерцію з масою та відсутністю тертя. (+2 бали)');
+      } else {
+        showFeedback('fb5', 'error', `Правильно: ${score} із 2. Найбільший гальмівний шлях має найважча вантажівка, а без тертя тіло рухається нескінченно зі сталою швидкістю.`);
+      }
+      updateHeader();
+    }
+
+    // Скидання всього уроку
+    function resetAll() {
+      state.scores = { t1: 0, t2: 0, t3: 0, t4: 0, t5: 0 };
+      state.completed = { t1: false, t2: false, t3: false, t4: false, t5: false };
+      state.sortAnswers = {};
+
+      document.querySelectorAll('input[type="radio"]').forEach(r => r.checked = false);
+      document.querySelectorAll('.option-item').forEach(l => l.classList.remove('correct', 'wrong'));
+      document.querySelectorAll('.sort-btn').forEach(b => b.classList.remove('selected-useful', 'selected-harmful'));
+      document.querySelectorAll('.sort-item').forEach(i => i.style.borderColor = 'var(--border)');
+      document.querySelectorAll('select').forEach(s => s.value = '');
+      document.querySelectorAll('.feedback').forEach(f => f.className = 'feedback');
+
+      setBadge('badge1', 0, 2);
+      setBadge('badge2', 0, 3);
+      setBadge('badge3', 0, 3);
+      setBadge('badge4', 0, 2);
+      setBadge('badge5', 0, 2);
+
+      resetCart();
+      updateHeader();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    updateHeader();
+  </script>
+</body>
+</html>
